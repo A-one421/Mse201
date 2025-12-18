@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OAU MSE 201 Materials Science Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            color: #2d3748;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: #4a6491;
+            margin: 15px 0 10px;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+
+        .timer-container {
+            background-color: white;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #e74c3c;
+        }
+
+        .timer {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #e74c3c;
+            background-color: #fdf2f2;
+            padding: 12px 25px;
+            border-radius: 8px;
+            border: 2px solid #e74c3c;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-label {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .status-container {
+            background-color: #e8f4fc;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+
+        .progress-container {
+            margin: 20px 0;
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .progress-bar {
+            height: 22px;
+            background-color: #e2e8f0;
+            border-radius: 11px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2c3e50, #4a6491);
+            width: 1%;
+            transition: width 0.5s ease;
+            border-radius: 11px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.05rem;
+        }
+
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            flex: 1;
+        }
+
+        .question-card {
+            background-color: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: none;
+            border-top: 4px solid #4a6491;
+        }
+
+        .question-card.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0.7; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-number {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            line-height: 1.7;
+            color: #2d3748;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .option {
+            padding: 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .option:hover {
+            background-color: #f7fafc;
+            border-color: #cbd5e0;
+            transform: translateY(-2px);
+        }
+
+        .option.selected {
+            background-color: #e8f4fc;
+            border-color: #3498db;
+            font-weight: 600;
+            box-shadow: 0 3px 8px rgba(52, 152, 219, 0.2);
+        }
+
+        .option.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+        }
+
+        .option.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .option-label {
+            display: inline-block;
+            width: 32px;
+            font-weight: bold;
+            color: #4a6491;
+            font-size: 1.1rem;
+            margin-right: 10px;
+        }
+
+        .answer-indicator {
+            margin-top: 25px;
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+            font-size: 1.1rem;
+        }
+
+        .answer-indicator.correct {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 5px solid #28a745;
+            display: block;
+        }
+
+        .answer-indicator.incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 5px solid #dc3545;
+            display: block;
+        }
+
+        .controls-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            bottom: 0;
+            z-index: 100;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #d68910;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results-container {
+            background-color: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+            margin-top: 20px;
+        }
+
+        .results-container.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .score-display {
+            text-align: center;
+            margin: 30px 0;
+            padding: 40px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 12px;
+            border: 3px solid #4a6491;
+        }
+
+        .score-value {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .score-text {
+            font-size: 1.8rem;
+            color: #4a6491;
+            font-weight: 600;
+        }
+
+        .answers-summary {
+            margin-top: 35px;
+        }
+
+        .summary-item {
+            padding: 22px;
+            border-bottom: 1px solid #e2e8f0;
+            border-left: 4px solid transparent;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            background-color: #f8f9fa;
+        }
+
+        .summary-item.correct {
+            border-left-color: #28a745;
+            background-color: #f8fff9;
+        }
+
+        .summary-item.incorrect {
+            border-left-color: #dc3545;
+            background-color: #fff8f9;
+        }
+
+        .summary-question {
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            color: #2c3e50;
+        }
+
+        .user-answer, .correct-answer {
+            padding: 8px 15px;
+            border-radius: 6px;
+            margin-right: 10px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .user-answer.correct {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .user-answer.incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .correct-answer {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            color: #5c6bc0;
+            font-weight: bold;
+            margin-top: 12px;
+            margin-bottom: 8px;
+            padding: 5px 10px;
+            background-color: #f0f4ff;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .question-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 25px 0;
+            padding: 15px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+            background-color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            background-color: #f7fafc;
+            border-color: #cbd5e0;
+        }
+
+        .nav-btn.answered {
+            background-color: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+
+        .nav-btn.current {
+            background-color: #2c3e50;
+            color: white;
+            border-color: #2c3e50;
+            transform: scale(1.1);
+        }
+
+        .nav-btn.correct {
+            background-color: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .nav-btn.incorrect {
+            background-color: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .timer-container {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .question-card {
+                padding: 20px;
+            }
+
+            .controls-container {
+                flex-wrap: wrap;
+                gap: 15px;
+                justify-content: center;
+            }
+
+            .btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+                flex: 1;
+                min-width: 140px;
+            }
+
+            .score-value {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .controls-container {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .timer {
+                font-size: 1.6rem;
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>OAU MSE 201 Materials Science Quiz</h1>
+        <p class="subtitle">Obafemi Awolowo University - Examination Simulation</p>
+        <p class="subtitle">100 Technical Objective Questions - 1 Hour 30 Minutes</p>
+    </header>
+
+    <div class="timer-container">
+        <div>
+            <div class="timer-label">Time Remaining:</div>
+            <div class="timer" id="timer">01:30:00</div>
+        </div>
+        <div class="status-container">
+            <div class="timer-label">Status:</div>
+            <div id="status">Not Started</div>
+        </div>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-text">
+            <span>Progress: <span id="progress-text">0/100</span></span>
+            <span>Question <span id="current-question">0</span> of 100</span>
+        </div>
+    </div>
+
+    <div class="quiz-container" id="quiz-container">
+        <!-- Questions will be dynamically inserted here -->
+    </div>
+
+    <div class="question-nav" id="question-nav">
+        <!-- Navigation buttons will be inserted here -->
+    </div>
+
+    <div class="controls-container">
+        <button class="btn btn-secondary" id="prev-btn" disabled>
+            <span>←</span> Previous
+        </button>
+        <button class="btn btn-primary" id="start-btn">
+            <span>▶</span> Start Quiz
+        </button>
+        <button class="btn btn-primary" id="next-btn" disabled>
+            Next <span>→</span>
+        </button>
+        <button class="btn btn-success" id="submit-btn" disabled>
+            <span>✓</span> Submit Quiz
+        </button>
+        <button class="btn btn-danger" id="reset-btn">
+            <span>↺</span> Reset Quiz
+        </button>
+    </div>
+
+    <div class="results-container" id="results-container">
+        <h2>Quiz Results</h2>
+        <div class="score-display">
+            <div class="score-text">Your Score:</div>
+            <div class="score-value" id="final-score">0/100</div>
+            <div class="score-text" id="percentage-score">0%</div>
+            <div style="margin-top: 20px; font-size: 1.2rem; color: #666;" id="score-message"></div>
+        </div>
+
+        <h3>Detailed Answer Summary</h3>
+        <div class="answers-summary" id="answers-summary">
+            <!-- Answers will be dynamically inserted here -->
+        </div>
+
+        <div class="controls-container" style="margin-top: 30px; padding: 15px;">
+            <button class="btn btn-warning" id="review-btn">
+                <span>📖</span> Review Quiz
+            </button>
+            <button class="btn btn-primary" id="restart-btn">
+                <span>🔄</span> Restart Quiz
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Complete quiz questions with all 100 questions and answers
+        const quizQuestions = [
+            // Section A: Mechanical Properties & Structure (Theoretical & Calculation) - Q1-10
+            {
+                question: "Which mechanical property describes a material's ability to return to its original shape after the load is removed?",
+                options: ["(a) Plasticity", "(b) Elasticity", "(c) Ductility", "(d) Malleability"],
+                correctAnswer: 1,
+                section: "Section A: Mechanical Properties & Structure"
+            },
+            {
+                question: "Calculate the resilience (U_r) of a material with a yield strength (σ_y) of 300 MPa and a Young's Modulus (E) of 200 GPa.",
+                options: ["(a) 150 J/m^3", "(b) 225,000 J/m^3", "(c) 225,000 Pa (or J/m^3) (Formula: U_r = σ_y²/2E)", "(d) 450,000 J/m^3"],
+                correctAnswer: 2,
+                section: "Section A: Mechanical Properties & Structure"
+            },
+            {
+                question: "The property that enables a metal to resist deformation under load is:",
+                options: ["(a) Strength", "(b) Hardness", "(c) Ductility", "(d) Toughness"],
+                correctAnswer: 0,
+                section: "Section A: Mechanical Properties & Structure"
+            },
+            {
+                question: "In a tensile test, if the initial length L_0 is 50 mm and the final length L_f at failure is 65 mm, the percentage elongation is:",
+                options: ["(a) 15%", "(b) 23%", "(c) 30% (Calculation: (65-50)/50 × 100)", "(d) 35%"],
+                correctAnswer: 2,
+                section: "Section A: Mechanical Properties & Structure"
+            },
+            {
+                question: "Which testing method measures the resistance to permanent indentation?",
+                options: ["(a) Izod", "(b) Charpy", "(c) Rockwell", "(d) Fatigue"],
+                correctAnswer: 2,
+                section: "Section A: Mechanical Properties & Structure"
+            },
+            {
+                question: "'Creep' in materials is best defined as:",
+                options: ["(a) Instantaneous deformation at low temperature", "(b) Plastic deformation at high temperature under constant stress", "(c) Failure due to cyclic loading", "(d) Resistance to sudden impact"],
+                correctAnswer: 1,
+                section: "Section A: Mechanical Properties & Structure"
+            },
+            {
+                question: "The temperature at which a material changes from ductile behavior to brittle behavior is the:",
+                options: ["(a) Eutectic temperature", "(b) Transition temperature", "(c) Recrystallization temperature", "(d) Curie temperature"],
+                correctAnswer: 1,
+                section: "Section A: Mechanical Properties & Structure"
+            },
+            {
+                question: "Anisotropic properties are those where:",
+                options: ["(a) Magnitude is the same in all directions", "(b) Magnitude depends and varies with direction", "(c) The material is amorphous", "(d) Atoms have no long-range order"],
+                correctAnswer: 1,
+                section: "Section A: Mechanical Properties & Structure"
+            },
+            {
+                question: "Which crystal system typically exhibits isotropic properties?",
+                options: ["(a) Cubic", "(b) Tetragonal", "(c) Monoclinic", "(d) Triclinic"],
+                correctAnswer: 0,
+                section: "Section A: Mechanical Properties & Structure"
+            },
+            {
+                question: "Calculate the percentage reduction in area (%RA) if a specimen's initial area A_0 is 100 mm² and the fractured area A_f is 60 mm².",
+                options: ["(a) 60%", "(b) 40% (Formula: (100-60)/100 × 100)", "(c) 166%", "(d) 20%"],
+                correctAnswer: 1,
+                section: "Section A: Mechanical Properties & Structure"
+            },
+            // Section B: Phase Diagrams & Alloys - Q11-15
+            {
+                question: "A substance composed of two or more chemical elements where metallic atoms and bonds predominate is an:",
+                options: ["(a) Isotope", "(b) Ceramic", "(c) Alloy", "(d) Polymer"],
+                correctAnswer: 2,
+                section: "Section B: Phase Diagrams & Alloys"
+            },
+            {
+                question: "A 'Unitary' phase diagram is plotted using:",
+                options: ["(a) Temperature vs. Concentration", "(b) Pressure vs. Temperature", "(c) Pressure vs. Concentration", "(d) Time vs. Temperature"],
+                correctAnswer: 1,
+                section: "Section B: Phase Diagrams & Alloys"
+            },
+            {
+                question: "The rule used to calculate the relative amounts of phases present in a two-phase region is the:",
+                options: ["(a) Phase Rule", "(b) Hume-Rothery Rule", "(c) Lever Rule", "(d) Gibbs Rule"],
+                correctAnswer: 2,
+                section: "Section B: Phase Diagrams & Alloys"
+            },
+            {
+                question: "In a Lead-Tin (Pb-Sn) eutectic system, the 'base metal' is the element:",
+                options: ["(a) Present in the smallest proportion", "(b) Present in the largest proportion", "(c) With the highest melting point", "(d) That forms the eutectic point"],
+                correctAnswer: 1,
+                section: "Section B: Phase Diagrams & Alloys"
+            },
+            {
+                question: "An equilibrium diagram is also known as a:",
+                options: ["(a) S-N Curve", "(b) TTT Diagram", "(c) Constitutional Diagram", "(d) Stress-Strain Diagram"],
+                correctAnswer: 2,
+                section: "Section B: Phase Diagrams & Alloys"
+            },
+            // Section C: Heat Treatment - Q16-20
+            {
+                question: "Heat treatment operations are carried out strictly in the:",
+                options: ["(a) Liquid state", "(b) Solid state", "(c) Gaseous state", "(d) Molten state"],
+                correctAnswer: 1,
+                section: "Section C: Heat Treatment"
+            },
+            {
+                question: "Annealing generally involves:",
+                options: ["(a) Rapid cooling in water", "(b) Slow cooling after heating to a predetermined temperature", "(c) Heating below the recrystallization temperature", "(d) Surface hardening using nitrogen"],
+                correctAnswer: 1,
+                section: "Section C: Heat Treatment"
+            },
+            {
+                question: "Which process is used to increase surface hardness without changing the chemical composition of the core?",
+                options: ["(a) Nitriding", "(b) Carbonitriding", "(c) Flame Hardening", "(d) Full Annealing"],
+                correctAnswer: 2,
+                section: "Section C: Heat Treatment"
+            },
+            {
+                question: "In the heat treatment of hypereutectoid steels, the heating temperature is usually:",
+                options: ["(a) Below Ac_1", "(b) Exactly at Ac_3", "(c) 30 to 50°C above Ac_1", "(d) 100°C above Ac_3"],
+                correctAnswer: 2,
+                section: "Section C: Heat Treatment"
+            },
+            {
+                question: "The most accurate method for determining case depth in hardened specimens is:",
+                options: ["(a) Chemical method", "(b) Macrostructure method", "(c) Microscopic method", "(d) Hardness method"],
+                correctAnswer: 0,
+                section: "Section C: Heat Treatment"
+            },
+            // Section D: Electrical & Magnetic Properties - Q21-25
+            {
+                question: "Calculate the electrical conductivity (σ) of a material if its resistivity (ρ) is 2 × 10⁻⁸ Ω·m.",
+                options: ["(a) 2 × 10⁸ (Ω·m)⁻¹", "(b) 5 × 10⁷ (Ω·m)⁻¹ (Formula: σ = 1/ρ)", "(c) 0.5 × 10⁻⁷ (Ω·m)⁻¹", "(d) 5 × 10⁸ (Ω·m)⁻¹"],
+                correctAnswer: 1,
+                section: "Section D: Electrical & Magnetic Properties"
+            },
+            {
+                question: "In the presence of an applied electrical potential, electrons attain a:",
+                options: ["(a) Random vibration", "(b) Constant acceleration", "(c) Directed drift velocity", "(d) Static charge"],
+                correctAnswer: 2,
+                section: "Section D: Electrical & Magnetic Properties"
+            },
+            {
+                question: "Which material has the highest electrical conductivity at room temperature?",
+                options: ["(a) Silver", "(b) Copper", "(c) Gold", "(d) Aluminum"],
+                correctAnswer: 0,
+                section: "Section D: Electrical & Magnetic Properties"
+            },
+            {
+                question: "A material that exhibits zero resistivity (ρ = 0) and perfect diamagnetism below a critical temperature is a:",
+                options: ["(a) Semiconductor", "(b) Insulator", "(c) Superconductor", "(d) Ferromagnet"],
+                correctAnswer: 2,
+                section: "Section D: Electrical & Magnetic Properties"
+            },
+            {
+                question: "Ferrimagnetism is characterized by:",
+                options: ["(a) Parallel alignment of equal dipoles", "(b) Anti-parallel alignment of unequal dipoles resulting in net magnetization", "(c) Random orientation of dipoles", "(d) Zero net magnetization due to equal anti-parallel dipoles"],
+                correctAnswer: 1,
+                section: "Section D: Electrical & Magnetic Properties"
+            },
+            // Section E: Crystal Structures & Defects - Q26-35
+            {
+                question: "The number of atoms per unit cell in a Body-Centered Cubic (BCC) structure is:",
+                options: ["(a) 1", "(b) 2", "(c) 4", "(d) 6"],
+                correctAnswer: 1,
+                section: "Section E: Crystal Structures & Defects"
+            },
+            {
+                question: "Calculate the Atomic Packing Factor (APF) for a Face-Centered Cubic (FCC) structure.",
+                options: ["(a) 0.52", "(b) 0.68", "(c) 0.74", "(d) 0.34"],
+                correctAnswer: 2,
+                section: "Section E: Crystal Structures & Defects"
+            },
+            {
+                question: "In the Hexagonal Close-Packed (HCP) structure, the coordination number is:",
+                options: ["(a) 6", "(b) 8", "(c) 12", "(d) 16"],
+                correctAnswer: 2,
+                section: "Section E: Crystal Structures & Defects"
+            },
+            {
+                question: "Which of the following describes a 'Polycrystalline' material?",
+                options: ["(a) A material made of a single continuous crystal lattice", "(b) An aggregate of many small crystals or grains", "(c) A material with no long-range atomic order", "(d) A material containing only one type of atom"],
+                correctAnswer: 1,
+                section: "Section E: Crystal Structures & Defects"
+            },
+            {
+                question: "The distance between the centers of two adjacent atoms in a BCC lattice with lattice parameter 'a' is:",
+                options: ["(a) a", "(b) a√2", "(c) a√3/2", "(d) 2a"],
+                correctAnswer: 2,
+                section: "Section E: Crystal Structures & Defects"
+            },
+            {
+                question: "In Miller Indices, a direction vector is enclosed in:",
+                options: ["(a) ( ) parentheses", "(b) [ ] square brackets", "(c) { } curly brackets", "(d) < > angle brackets"],
+                correctAnswer: 1,
+                section: "Section E: Crystal Structures & Defects"
+            },
+            {
+                question: "The 'Perovskite' crystal structure, common in ceramics like BaTiO₃, has the general formula:",
+                options: ["(a) AX", "(b) AX₂", "(c) ABX₃", "(d) A₂B₃"],
+                correctAnswer: 2,
+                section: "Section E: Crystal Structures & Defects"
+            },
+            {
+                question: "Which defect is characterized by a missing atom from a lattice site?",
+                options: ["(a) Vacancy", "(b) Interstitial", "(c) Dislocation", "(d) Grain boundary"],
+                correctAnswer: 0,
+                section: "Section E: Crystal Structures & Defects"
+            },
+            {
+                question: "The Burgers vector (b) is used to define the magnitude and direction of:",
+                options: ["(a) Point defects", "(b) Dislocations", "(c) Surface tension", "(d) Phase transitions"],
+                correctAnswer: 1,
+                section: "Section E: Crystal Structures & Defects"
+            },
+            {
+                question: "Allotropy refers to:",
+                options: ["(a) The ability of a material to conduct electricity", "(b) The existence of a metal in more than one crystalline form", "(c) The mixing of two different metals", "(d) The process of cooling a metal in oil"],
+                correctAnswer: 1,
+                section: "Section E: Crystal Structures & Defects"
+            },
+            // Section F: Phase Transformations & Iron-Carbon System - Q36-45
+            {
+                question: "The Eutectoid reaction in the Iron-Carbon system occurs at approximately:",
+                options: ["(a) 0.022% C", "(b) 0.76% C", "(c) 2.14% C", "(d) 4.30% C"],
+                correctAnswer: 1,
+                section: "Section F: Phase Transformations & Iron-Carbon System"
+            },
+            {
+                question: "The product of the eutectoid reaction in steel (α-ferrite + Fe₃C) is called:",
+                options: ["(a) Austenite", "(b) Martensite", "(c) Pearlite", "(d) Ledeburite"],
+                correctAnswer: 2,
+                section: "Section F: Phase Transformations & Iron-Carbon System"
+            },
+            {
+                question: "Austenite has which crystal structure?",
+                options: ["(a) BCC", "(b) FCC", "(c) HCP", "(d) Simple Cubic"],
+                correctAnswer: 1,
+                section: "Section F: Phase Transformations & Iron-Carbon System"
+            },
+            {
+                question: "The maximum solubility of carbon in α-ferrite is:",
+                options: ["(a) 0.022%", "(b) 0.76%", "(c) 2.14%", "(d) 6.67%"],
+                correctAnswer: 0,
+                section: "Section F: Phase Transformations & Iron-Carbon System"
+            },
+            {
+                question: "An alloy containing 3.0% Carbon is classified as:",
+                options: ["(a) Hypoeutectoid steel", "(b) Hypereutectoid steel", "(c) Cast Iron", "(d) Wrought Iron"],
+                correctAnswer: 2,
+                section: "Section F: Phase Transformations & Iron-Carbon System"
+            },
+            {
+                question: "At the Eutectic point (4.3% C) in the Fe-Fe₃C system, the liquid transforms into:",
+                options: ["(a) Pearlite", "(b) Ledeburite", "(c) Bainite", "(d) Cementite"],
+                correctAnswer: 1,
+                section: "Section F: Phase Transformations & Iron-Carbon System"
+            },
+            {
+                question: "What is the weight percentage of Carbon in pure Cementite (Fe₃C)?",
+                options: ["(a) 2.14%", "(b) 4.30%", "(c) 6.67%", "(d) 100%"],
+                correctAnswer: 2,
+                section: "Section F: Phase Transformations & Iron-Carbon System"
+            },
+            {
+                question: "In a hypoeutectoid steel, the phase that forms above the eutectoid temperature is:",
+                options: ["(a) Proeutectoid ferrite", "(b) Proeutectoid cementite", "(c) Martensite", "(d) Graphite"],
+                correctAnswer: 0,
+                section: "Section F: Phase Transformations & Iron-Carbon System"
+            },
+            {
+                question: "Calculate the mass fraction of Pearlite in a 0.4% C steel just below 727°C.",
+                options: ["(a) 40%", "(b) ~51% (Calculation: (0.4 - 0.022)/(0.76 - 0.022))", "(c) 76%", "(d) 22%"],
+                correctAnswer: 1,
+                section: "Section F: Phase Transformations & Iron-Carbon System"
+            },
+            {
+                question: "The 'Solvus' line in a phase diagram represents the limit of:",
+                options: ["(a) Melting", "(b) Boiling", "(c) Solid solubility", "(d) Magnetic transition"],
+                correctAnswer: 2,
+                section: "Section F: Phase Transformations & Iron-Carbon System"
+            },
+            // Section G: Advanced Heat Treatment - Q46-55
+            {
+                question: "Which quenching medium provides the fastest cooling rate?",
+                options: ["(a) Still Air", "(b) Oil", "(c) Brine (Salt water)", "(d) Molten Lead"],
+                correctAnswer: 2,
+                section: "Section G: Advanced Heat Treatment"
+            },
+            {
+                question: "The purpose of 'Tempering' hardened steel is to:",
+                options: ["(a) Increase hardness further", "(b) Improve toughness and relieve internal stresses", "(c) Increase grain size", "(d) Transform ferrite to austenite"],
+                correctAnswer: 1,
+                section: "Section G: Advanced Heat Treatment"
+            },
+            {
+                question: "Martensite is formed by:",
+                options: ["(a) Very slow furnace cooling", "(b) Moderate air cooling", "(c) Diffusionless transformation via rapid quenching", "(d) Isothermal holding at 500°C"],
+                correctAnswer: 2,
+                section: "Section G: Advanced Heat Treatment"
+            },
+            {
+                question: "A TTT (Time-Temperature-Transformation) diagram is valid only for:",
+                options: ["(a) Continuous cooling", "(b) Isothermal transformations", "(c) Equilibrium cooling", "(d) Pressure changes"],
+                correctAnswer: 1,
+                section: "Section G: Advanced Heat Treatment"
+            },
+            {
+                question: "'Hardenability' is a measure of:",
+                options: ["(a) The maximum hardness achievable at the surface", "(b) The depth to which a material can be hardened", "(c) Resistance to scratching", "(d) The melting point of the alloy"],
+                correctAnswer: 1,
+                section: "Section G: Advanced Heat Treatment"
+            },
+            {
+                question: "The Jominy End-Quench test is used to determine:",
+                options: ["(a) Tensile strength", "(b) Ductility", "(c) Hardenability", "(d) Corrosion resistance"],
+                correctAnswer: 2,
+                section: "Section G: Advanced Heat Treatment"
+            },
+            {
+                question: "Spheroidizing is a heat treatment typically applied to:",
+                options: ["(a) Low carbon steels to increase strength", "(b) High carbon steels to improve machinability", "(c) Copper alloys to increase conductivity", "(d) Aluminum to prevent oxidation"],
+                correctAnswer: 1,
+                section: "Section G: Advanced Heat Treatment"
+            },
+            {
+                question: "In 'Case Hardening,' the process of diffusing Nitrogen into the surface is called:",
+                options: ["(a) Carburizing", "(b) Nitriding", "(c) Cyaniding", "(d) Annealing"],
+                correctAnswer: 1,
+                section: "Section G: Advanced Heat Treatment"
+            },
+            {
+                question: "Normalizing differs from full annealing in that the cooling takes place in:",
+                options: ["(a) The furnace", "(b) Still air", "(c) Agitated water", "(d) Vacuum"],
+                correctAnswer: 1,
+                section: "Section G: Advanced Heat Treatment"
+            },
+            {
+                question: "The crystal structure of Martensite is:",
+                options: ["(a) FCC", "(b) BCC", "(c) BCT (Body-Centered Tetragonal)", "(d) HCP"],
+                correctAnswer: 2,
+                section: "Section G: Advanced Heat Treatment"
+            },
+            // Section H: Electrical, Magnetic & Optical Properties - Q56-70
+            {
+                question: "The Energy Gap (E_g) for an insulator is typically:",
+                options: ["(a) < 0.1 eV", "(b) 1.1 eV", "(c) > 4 eV", "(d) 0 eV"],
+                correctAnswer: 2,
+                section: "Section H: Electrical, Magnetic & Optical Properties"
+            },
+            {
+                question: "An 'n-type' semiconductor is produced by doping Silicon with:",
+                options: ["(a) Boron (Group III)", "(b) Phosphorus (Group V)", "(c) Aluminum (Group III)", "(d) Germanium (Group IV)"],
+                correctAnswer: 1,
+                section: "Section H: Electrical, Magnetic & Optical Properties"
+            },
+            {
+                question: "The majority charge carriers in a 'p-type' semiconductor are:",
+                options: ["(a) Electrons", "(b) Holes", "(c) Protons", "(d) Neutrons"],
+                correctAnswer: 1,
+                section: "Section H: Electrical, Magnetic & Optical Properties"
+            },
+            {
+                question: "The Meissner Effect is associated with:",
+                options: ["(a) Ferromagnetism", "(b) Piezoelectricity", "(c) Superconductivity", "(d) Photoelectricity"],
+                correctAnswer: 2,
+                section: "Section H: Electrical, Magnetic & Optical Properties"
+            },
+            {
+                question: "Which magnetic material retains its magnetization even after the external field is removed?",
+                options: ["(a) Paramagnetic", "(b) Diamagnetic", "(c) Hard Ferromagnetic", "(d) Soft Ferromagnetic"],
+                correctAnswer: 2,
+                section: "Section H: Electrical, Magnetic & Optical Properties"
+            },
+            {
+                question: "The temperature above which a ferromagnetic material becomes paramagnetic is the:",
+                options: ["(a) Eutectic Temperature", "(b) Curie Temperature", "(c) Neel Temperature", "(d) Transition Temperature"],
+                correctAnswer: 1,
+                section: "Section H: Electrical, Magnetic & Optical Properties"
+            },
+            {
+                question: "'Luminescence' where light is emitted within 10⁻⁸ seconds of excitation is:",
+                options: ["(a) Fluorescence", "(b) Phosphorescence", "(c) Refraction", "(d) Opacity"],
+                correctAnswer: 0,
+                section: "Section H: Electrical, Magnetic & Optical Properties"
+            },
+            {
+                question: "The index of refraction (n) is calculated as:",
+                options: ["(a) c / v (velocity in vacuum / velocity in medium)", "(b) v / c", "(c) σ · ρ", "(d) E / σ"],
+                correctAnswer: 0,
+                section: "Section H: Electrical, Magnetic & Optical Properties"
+            },
+            {
+                question: "For a material to be transparent, it must have:",
+                options: ["(a) High absorption", "(b) High scattering", "(c) Low absorption and low scattering", "(d) High metallic bonding"],
+                correctAnswer: 2,
+                section: "Section H: Electrical, Magnetic & Optical Properties"
+            },
+            {
+                question: "Soft magnetic materials are used in:",
+                options: ["(a) Permanent magnets", "(b) Transformer cores", "(c) Magnetic jewelry", "(d) Door latches"],
+                correctAnswer: 1,
+                section: "Section H: Electrical, Magnetic & Optical Properties"
+            },
+            {
+                question: "Calculate the resistivity of a wire 10m long, 1mm diameter, with a resistance of 2 Ω.",
+                options: ["(a) 1.57 × 10⁻⁷ Ω·m", "(b) 1.57 × 10⁻⁷ Ω·m (Formula: ρ = R · A / L)", "(c) 3.14 × 10⁻⁶ Ω·m", "(d) 2.0 × 10⁻⁸ Ω·m"],
+                correctAnswer: 1,
+                section: "Section H: Electrical, Magnetic & Optical Properties"
+            },
+            {
+                question: "In Intrinsic semiconductors, the concentration of electrons (n) is:",
+                options: ["(a) Equal to the concentration of holes (p)", "(b) Much greater than p", "(c) Much less than p", "(d) Zero"],
+                correctAnswer: 0,
+                section: "Section H: Electrical, Magnetic & Optical Properties"
+            },
+            {
+                question: "The unit of magnetic field strength (H) is:",
+                options: ["(a) Tesla", "(b) Weber", "(c) Ampere/meter (A/m)", "(d) Henry"],
+                correctAnswer: 2,
+                section: "Section H: Electrical, Magnetic & Optical Properties"
+            },
+            {
+                question: "Which of these is a Diamagnetic material?",
+                options: ["(a) Iron", "(b) Copper", "(c) Aluminum", "(d) Nickel"],
+                correctAnswer: 1,
+                section: "Section H: Electrical, Magnetic & Optical Properties"
+            },
+            {
+                question: "'Bohr Magneton' is a unit of:",
+                options: ["(a) Magnetic Flux", "(b) Atomic Magnetic Moment", "(c) Resistivity", "(d) Capacitance"],
+                correctAnswer: 1,
+                section: "Section H: Electrical, Magnetic & Optical Properties"
+            },
+            // Section I: Engineering Materials & Environments - Q71-80
+            {
+                question: "Concrete is a composite material consisting of:",
+                options: ["(a) Plastic and glass", "(b) Cement, water, and aggregates", "(c) Iron and Carbon", "(d) Wood and glue"],
+                correctAnswer: 1,
+                section: "Section I: Engineering Materials & Environments"
+            },
+            {
+                question: "Which material is known for being extremely brittle but highly resistant to heat?",
+                options: ["(a) Polymers", "(b) Ceramics", "(c) Non-ferrous alloys", "(d) Wood"],
+                correctAnswer: 1,
+                section: "Section I: Engineering Materials & Environments"
+            },
+            {
+                question: "The primary corrosive agent in atmospheric corrosion is:",
+                options: ["(a) Nitrogen", "(b) Moisture containing dissolved oxygen", "(c) Carbon dioxide", "(d) Argon"],
+                correctAnswer: 1,
+                section: "Section I: Engineering Materials & Environments"
+            },
+            {
+                question: "Cryogenic environments refer to temperatures typically below:",
+                options: ["(a) 0°C", "(b) -50°C", "(c) -150°C", "(d) -273°C"],
+                correctAnswer: 2,
+                section: "Section I: Engineering Materials & Environments"
+            },
+            {
+                question: "Which type of wood is generally derived from coniferous trees?",
+                options: ["(a) Softwood", "(b) Hardwood", "(c) Plywood", "(d) Bamboo"],
+                correctAnswer: 0,
+                section: "Section I: Engineering Materials & Environments"
+            },
+            {
+                question: "The 'Glass Transition Temperature' (T_g) is a critical parameter for:",
+                options: ["(a) Metals", "(b) Polymers", "(c) Ceramics", "(d) Composites"],
+                correctAnswer: 1,
+                section: "Section I: Engineering Materials & Environments"
+            },
+            {
+                question: "Which polymer classification can be repeatedly softened by heating and hardened by cooling?",
+                options: ["(a) Thermoplastics", "(b) Thermosets", "(c) Elastomers", "(d) Resins"],
+                correctAnswer: 0,
+                section: "Section I: Engineering Materials & Environments"
+            },
+            {
+                question: "The corrosion of metals in the human body (Biomaterials) is called:",
+                options: ["(a) Oxidation", "(b) Scaling", "(c) In-vivo corrosion", "(d) Crevice corrosion"],
+                correctAnswer: 2,
+                section: "Section I: Engineering Materials & Environments"
+            },
+            {
+                question: "Galvanizing involves coating steel with:",
+                options: ["(a) Tin", "(b) Copper", "(c) Zinc", "(d) Chromium"],
+                correctAnswer: 2,
+                section: "Section I: Engineering Materials & Environments"
+            },
+            {
+                question: "In Nuclear applications, materials must resist:",
+                options: ["(a) Only high pressure", "(b) Radiation damage and neutron absorption", "(c) Magnetic interference", "(d) Sound waves"],
+                correctAnswer: 1,
+                section: "Section I: Engineering Materials & Environments"
+            },
+            // Section J: General MSE 201 Calculations & Concepts - Q81-100
+            {
+                question: "Calculate the stress (σ) on a rod of 10 mm diameter supporting a load of 3140 N.",
+                options: ["(a) 40 MPa (Calculation: Load / Area ≈ 3140 / 78.5)", "(b) 100 MPa", "(c) 10 MPa", "(d) 314 MPa"],
+                correctAnswer: 0,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "The slope of the linear portion of the stress-strain curve is:",
+                options: ["(a) Ductility", "(b) Modulus of Elasticity", "(c) Toughness", "(d) Poisson's ratio"],
+                correctAnswer: 1,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "If a material has a Poisson's ratio of 0.3, the ratio of lateral strain to axial strain is:",
+                options: ["(a) 3.33", "(b) 0.3", "(c) 1.3", "(d) 0.7"],
+                correctAnswer: 1,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "The 'Endurance Limit' is found in:",
+                options: ["(a) Tensile tests", "(b) Creep tests", "(c) Fatigue tests", "(d) Hardness tests"],
+                correctAnswer: 2,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "Which of these is a Non-Ferrous alloy?",
+                options: ["(a) Stainless steel", "(b) Cast iron", "(c) Brass (Cu-Zn)", "(d) Tool steel"],
+                correctAnswer: 2,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "The process of increasing the carbon content of the surface of a low-carbon steel is:",
+                options: ["(a) Tempering", "(b) Carburizing", "(c) Normalizing", "(d) Quenching"],
+                correctAnswer: 1,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "Which phase in the Fe-C system is a chemical compound?",
+                options: ["(a) Ferrite", "(b) Austenite", "(c) Cementite", "(d) Pearlite"],
+                correctAnswer: 2,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "The most common coordination number for a cation in a Tetrahedral site is:",
+                options: ["(a) 2", "(b) 3", "(c) 4", "(d) 6"],
+                correctAnswer: 2,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "A 'Bimetallic strip' works based on the difference in:",
+                options: ["(a) Electrical conductivity", "(b) Thermal expansion coefficient", "(c) Magnetic susceptibility", "(d) Hardness"],
+                correctAnswer: 1,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "The 'Recrystallization Temperature' is typically what fraction of the absolute melting temperature?",
+                options: ["(a) 0.1", "(b) 0.3 to 0.5", "(c) 0.8", "(d) 0.95"],
+                correctAnswer: 1,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "Calculate the number of atoms in 1 cm³ of Aluminum (Density = 2.7 g/cm³, Atomic Weight = 27 g/mol).",
+                options: ["(a) 6.02 × 10²³", "(b) 6.02 × 10²² (Calculation: (2.7 × 6.02 × 10²³)/27)", "(c) 2.7 × 10²²", "(d) 1.0 × 10²³"],
+                correctAnswer: 1,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "The 'Gibbs Phase Rule' for a system at constant pressure is:",
+                options: ["(a) P + F = C + 1", "(b) P + F = C + 2", "(c) P - F = C", "(d) V = I · R"],
+                correctAnswer: 0,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "Brinell Hardness Number (BHN) is determined using a:",
+                options: ["(a) Diamond pyramid", "(b) Hardened steel ball", "(c) Sharp needle", "(d) Falling weight"],
+                correctAnswer: 1,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "Which of these materials is a semiconductor?",
+                options: ["(a) Silver", "(b) Alumina", "(c) Germanium", "(d) Polyethylene"],
+                correctAnswer: 2,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "The 'Eutectic' reaction involves:",
+                options: ["(a) One liquid → Two solids", "(b) One solid → Two solids", "(c) One liquid + one solid → one solid", "(d) Two liquids → one solid"],
+                correctAnswer: 0,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "Impact strength is measured using which of the following?",
+                options: ["(a) Rockwell Test", "(b) Charpy Test", "(c) Tensile Test", "(d) Creep Test"],
+                correctAnswer: 1,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "An 'Isotropic' material:",
+                options: ["(a) Has different properties in different directions", "(b) Has the same properties in all directions", "(c) Is always crystalline", "(d) Cannot be melted"],
+                correctAnswer: 1,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "The main constituent of glass is:",
+                options: ["(a) Silica (SiO₂)", "(b) Sodium Carbonate", "(c) Iron Oxide", "(d) Aluminum"],
+                correctAnswer: 0,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "For a 1040 steel, the '40' represents:",
+                options: ["(a) 4.0% Carbon", "(b) 0.40% Carbon", "(c) 40% Iron", "(d) 0.04% Carbon"],
+                correctAnswer: 1,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            },
+            {
+                question: "In a stress-strain curve, the point where necking begins is the:",
+                options: ["(a) Yield Point", "(b) Ultimate Tensile Strength", "(c) Fracture Point", "(d) Elastic Limit"],
+                correctAnswer: 1,
+                section: "Section J: General MSE 201 Calculations & Concepts"
+            }
+        ];
+
+        // Application state
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(quizQuestions.length).fill(null);
+        let quizStarted = false;
+        let quizCompleted = false;
+        let timerInterval = null;
+        let timeRemaining = 90 * 60; // 1 hour 30 minutes in seconds
+
+        // DOM elements
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const questionNav = document.getElementById('question-nav');
+        const timerElement = document.getElementById('timer');
+        const statusElement = document.getElementById('status');
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const currentQuestionElement = document.getElementById('current-question');
+        const startBtn = document.getElementById('start-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const reviewBtn = document.getElementById('review-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const finalScoreElement = document.getElementById('final-score');
+        const percentageScoreElement = document.getElementById('percentage-score');
+        const scoreMessageElement = document.getElementById('score-message');
+        const answersSummaryElement = document.getElementById('answers-summary');
+
+        // Initialize the quiz
+        function initQuiz() {
+            // Clear quiz container
+            quizContainer.innerHTML = '';
+            
+            // Create question cards
+            quizQuestions.forEach((question, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = `question-card ${index === 0 ? 'active' : ''}`;
+                questionCard.id = `question-${index}`;
+                
+                questionCard.innerHTML = `
+                    <div class="question-number">Question ${index + 1} of 100</div>
+                    <div class="section-title">${question.section}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options-container">
+                        ${question.options.map((option, optIndex) => `
+                            <div class="option" data-index="${optIndex}">
+                                <span class="option-label">${String.fromCharCode(97 + optIndex)})</span>
+                                <span class="option-text">${option}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="answer-indicator"></div>
+                `;
+                
+                quizContainer.appendChild(questionCard);
+                
+                // Add event listeners to options
+                const options = questionCard.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.addEventListener('click', () => {
+                        if (quizStarted && !quizCompleted) {
+                            selectOption(index, parseInt(option.dataset.index));
+                        }
+                    });
+                });
+            });
+            
+            // Create navigation buttons
+            createNavigationButtons();
+            
+            // Update progress
+            updateProgress();
+        }
+
+        // Create navigation buttons for all questions
+        function createNavigationButtons() {
+            questionNav.innerHTML = '';
+            
+            for (let i = 0; i < quizQuestions.length; i++) {
+                const navBtn = document.createElement('button');
+                navBtn.className = 'nav-btn';
+                navBtn.textContent = i + 1;
+                navBtn.addEventListener('click', () => {
+                    if (quizStarted) {
+                        currentQuestionIndex = i;
+                        showQuestion(currentQuestionIndex);
+                    }
+                });
+                questionNav.appendChild(navBtn);
+            }
+            
+            updateNavigationButtons();
+        }
+
+        // Update navigation buttons
+        function updateNavigationButtons() {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach((btn, index) => {
+                btn.classList.remove('current', 'answered', 'correct', 'incorrect');
+                
+                if (index === currentQuestionIndex) {
+                    btn.classList.add('current');
+                }
+                
+                if (userAnswers[index] !== null) {
+                    btn.classList.add('answered');
+                    
+                    // If quiz is completed, show correct/incorrect
+                    if (quizCompleted) {
+                        if (userAnswers[index] === quizQuestions[index].correctAnswer) {
+                            btn.classList.add('correct');
+                        } else {
+                            btn.classList.add('incorrect');
+                        }
+                    }
+                }
+            });
+        }
+
+        // Start the quiz
+        function startQuiz() {
+            quizStarted = true;
+            startBtn.disabled = true;
+            startBtn.innerHTML = '<span>⏸</span> Quiz Running';
+            prevBtn.disabled = false;
+            nextBtn.disabled = false;
+            submitBtn.disabled = false;
+            statusElement.textContent = 'In Progress';
+            
+            // Start the timer
+            startTimer();
+            
+            // Show first question
+            showQuestion(currentQuestionIndex);
+        }
+
+        // Start the countdown timer
+        function startTimer() {
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    endQuiz();
+                }
+            }, 1000);
+        }
+
+        // Update timer display
+        function updateTimerDisplay() {
+            const hours = Math.floor(timeRemaining / 3600);
+            const minutes = Math.floor((timeRemaining % 3600) / 60);
+            const seconds = timeRemaining % 60;
+            
+            timerElement.textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Change color when time is running low
+            if (timeRemaining < 300) { // 5 minutes
+                timerElement.style.color = '#e74c3c';
+                timerElement.style.borderColor = '#e74c3c';
+            }
+        }
+
+        // Show a specific question
+        function showQuestion(index) {
+            // Hide all questions
+            document.querySelectorAll('.question-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Show the selected question
+            document.getElementById(`question-${index}`).classList.add('active');
+            
+            // Update navigation buttons
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === quizQuestions.length - 1;
+            
+            // Update current question display
+            currentQuestionElement.textContent = index + 1;
+            
+            // Update navigation buttons
+            updateNavigationButtons();
+            
+            // Highlight selected option if any
+            if (userAnswers[index] !== null) {
+                highlightSelectedOption(index, userAnswers[index]);
+            }
+            
+            // Update progress
+            updateProgress();
+        }
+
+        // Select an option for a question
+        function selectOption(questionIndex, optionIndex) {
+            userAnswers[questionIndex] = optionIndex;
+            highlightSelectedOption(questionIndex, optionIndex);
+            
+            // Update navigation buttons
+            updateNavigationButtons();
+            
+            // Update progress
+            updateProgress();
+        }
+
+        // Highlight the selected option
+        function highlightSelectedOption(questionIndex, optionIndex) {
+            const questionCard = document.getElementById(`question-${questionIndex}`);
+            const options = questionCard.querySelectorAll('.option');
+            
+            // Remove selected class from all options
+            options.forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selected class to the chosen option
+            if (optionIndex >= 0 && optionIndex < options.length) {
+                options[optionIndex].classList.add('selected');
+            }
+        }
+
+        // Update progress bar and text
+        function updateProgress() {
+            const answeredCount = userAnswers.filter(answer => answer !== null).length;
+            const progressPercentage = (answeredCount / quizQuestions.length) * 100;
+            
+            progressFill.style.width = `${progressPercentage}%`;
+            progressText.textContent = `${answeredCount}/${quizQuestions.length}`;
+            
+            // Update submit button text if all questions are answered
+            if (answeredCount === quizQuestions.length) {
+                submitBtn.innerHTML = '<span>✓</span> Submit All Answers';
+            }
+        }
+
+        // Navigate to the next question
+        function nextQuestion() {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion(currentQuestionIndex);
+            }
+        }
+
+        // Navigate to the previous question
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion(currentQuestionIndex);
+            }
+        }
+
+        // End the quiz and show results
+        function endQuiz() {
+            quizCompleted = true;
+            clearInterval(timerInterval);
+            
+            // Calculate score
+            let score = 0;
+            quizQuestions.forEach((question, index) => {
+                if (userAnswers[index] === question.correctAnswer) {
+                    score++;
+                }
+            });
+            
+            // Show results
+            showResults(score);
+        }
+
+        // Show the results screen
+        function showResults(score) {
+            // Hide quiz container and navigation
+            quizContainer.style.display = 'none';
+            questionNav.style.display = 'none';
+            
+            // Show results container
+            resultsContainer.classList.add('active');
+            
+            // Update score display
+            finalScoreElement.textContent = `${score}/${quizQuestions.length}`;
+            const percentage = ((score / quizQuestions.length) * 100).toFixed(1);
+            percentageScoreElement.textContent = `${percentage}%`;
+            
+            // Add score message
+            let message = "";
+            if (percentage >= 80) {
+                message = "Excellent! You have a strong understanding of MSE 201 concepts.";
+            } else if (percentage >= 60) {
+                message = "Good job! You have a good grasp of the material.";
+            } else if (percentage >= 40) {
+                message = "Fair. Review the concepts you missed.";
+            } else {
+                message = "Needs improvement. Study the materials thoroughly.";
+            }
+            scoreMessageElement.textContent = message;
+            
+            // Generate answer summary
+            generateAnswerSummary();
+            
+            // Update status
+            statusElement.textContent = 'Completed';
+            
+            // Update navigation buttons to show correct/incorrect
+            updateNavigationButtons();
+        }
+
+        // Generate the answer summary
+        function generateAnswerSummary() {
+            answersSummaryElement.innerHTML = '';
+            
+            quizQuestions.forEach((question, index) => {
+                const isCorrect = userAnswers[index] === question.correctAnswer;
+                const userAnswerText = userAnswers[index] !== null 
+                    ? question.options[userAnswers[index]] 
+                    : 'Not answered';
+                
+                const correctAnswerText = question.options[question.correctAnswer];
+                
+                const summaryItem = document.createElement('div');
+                summaryItem.className = `summary-item ${isCorrect ? 'correct' : 'incorrect'}`;
+                
+                summaryItem.innerHTML = `
+                    <div class="summary-question"><strong>Question ${index + 1}:</strong> ${question.question}</div>
+                    <div class="section-title">${question.section}</div>
+                    <div style="margin-top: 12px;">
+                        <span class="user-answer ${isCorrect ? 'correct' : 'incorrect'}">
+                            <strong>Your Answer:</strong> ${userAnswerText}
+                        </span>
+                    </div>
+                    ${!isCorrect ? `
+                        <div style="margin-top: 8px;">
+                            <span class="correct-answer">
+                                <strong>Correct Answer:</strong> ${correctAnswerText}
+                            </span>
+                        </div>
+                    ` : ''}
+                    <div style="margin-top: 10px; font-weight: bold; color: ${isCorrect ? '#28a745' : '#dc3545'};">
+                        ${isCorrect ? '✓ Correct' : '✗ Incorrect'}
+                    </div>
+                `;
+                
+                answersSummaryElement.appendChild(summaryItem);
+            });
+        }
+
+        // Reset the quiz
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            quizStarted = false;
+            quizCompleted = false;
+            timeRemaining = 90 * 60;
+            
+            // Clear timer
+            clearInterval(timerInterval);
+            timerInterval = null;
+            
+            // Reset UI
+            timerElement.textContent = '01:30:00';
+            timerElement.style.color = '#e74c3c';
+            timerElement.style.borderColor = '#e74c3c';
+            statusElement.textContent = 'Not Started';
+            
+            // Show quiz container and navigation
+            quizContainer.style.display = 'block';
+            questionNav.style.display = 'flex';
+            resultsContainer.classList.remove('active');
+            
+            // Reset buttons
+            startBtn.disabled = false;
+            startBtn.innerHTML = '<span>▶</span> Start Quiz';
+            prevBtn.disabled = true;
+            nextBtn.disabled = true;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>✓</span> Submit Quiz';
+            
+            // Reinitialize quiz
+            initQuiz();
+            showQuestion(0);
+        }
+
+        // Review the quiz (go back to quiz view)
+        function reviewQuiz() {
+            // Show quiz container and navigation
+            quizContainer.style.display = 'block';
+            questionNav.style.display = 'flex';
+            resultsContainer.classList.remove('active');
+            
+            // Show the first question
+            showQuestion(0);
+        }
+
+        // Event listeners
+        startBtn.addEventListener('click', startQuiz);
+        prevBtn.addEventListener('click', prevQuestion);
+        nextBtn.addEventListener('click', nextQuestion);
+        submitBtn.addEventListener('click', endQuiz);
+        resetBtn.addEventListener('click', resetQuiz);
+        reviewBtn.addEventListener('click', reviewQuiz);
+        restartBtn.addEventListener('click', resetQuiz);
+
+        // Initialize the quiz on page load
+        initQuiz();
+        showQuestion(0);
+    </script>
+</body>
+</html>
